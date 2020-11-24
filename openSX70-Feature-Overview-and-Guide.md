@@ -22,6 +22,6 @@ When the shutter button is pressed, the camera will auto expose for whatever ISO
 ## Flashbar Mode
 With a flashbar inserted, the camera will do things the same as in the no dongle mode as far as exposure and double press (if enabled).
 
-OpenSX70 implements flash the same way as the later model sx-70 cameras through the 690 do. With a flash inserted, the camera will always fire the flash no matter the scene brightness in order to properly fill out and even the brightness of the scene. The camera will vary the time the shutter is open depending on light level prior to firing the flash.
+OpenSX70 implements flash the same way as the later model sx-70 cameras through the 690 do. With a flashbar inserted, the camera will always fire the flash no matter the scene brightness in order to properly fill out and even the brightness of the scene. The camera will vary the time the shutter is open depending on light level prior to firing the flash.
 
 ## Dongle Mode
