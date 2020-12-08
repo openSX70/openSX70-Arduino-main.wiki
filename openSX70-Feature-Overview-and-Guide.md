@@ -15,13 +15,22 @@ The openSX70 platform has many features that expand and build upon the original 
 Camera functionality changes depending on what you have inserted in the flash socket of your SX-70 Camera.
 
 ## No Dongle or Flash Inserted
-Without anything inserted in the camera, your openSX70 will act like a standard SX-70 with some minor differences depending on how you configured your camera. If the double press option is enabled on a non-sonar board, quickly double pressing the shutter button will start the built-in self timer.
+Without anything inserted in the camera, your openSX70 will act like a standard SX-70, meaning the camera will expose for whatever ISO is set in memory. To change the ISO, see the section on [changing your ISO](#ISO)
 
-When the shutter button is pressed, the camera will auto expose for whatever ISO was set as default in the settings or whatever ISO was selected via the dongle ISO change feature.
+There is also an optional self timer feature that can be enabled during configuration. To use this feature if enabled, double press the shutter button. The camera will then wait 10 seconds before taking the picture.
 
 ## Flashbar Mode
-With a flashbar inserted, the camera will do things the same as in the no dongle mode as far as exposure and double press (if enabled).
+The Flash bar mode works just like the later SX-70 models (Alpha through 690). 
 
-OpenSX70 implements flash the same way as the later model sx-70 cameras through the 690 do. With a flashbar inserted, the camera will always fire the flash no matter the scene brightness in order to properly fill out and even the brightness of the scene. The camera will vary the time the shutter is open depending on light level prior to firing the flash.
+With a flashbar inserted, the flash will fire regardless of light level. This allows for the flash bar to act as a fill flash for your subject.
 
 ## Dongle Mode
+### Dongle Switches
+#### Switch 1
+Switch 1 on the dongle activates the multiple exposure mode of the camera. The camera will fire the shutter as many times as you wish at any dongle setting you choose.
+
+### Auto Exposure
+Setting the dongle to A100 or A600 and pressing the shutter button will make the camera expose for sx-70 and 600 film respectively.
+
+### <a name="ISO Change"></a> Changing your ISO
+
