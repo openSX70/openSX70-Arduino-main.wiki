@@ -15,19 +15,20 @@ The openSX70 platform has many features that expand and build upon the original 
 Camera functionality changes depending on what you have inserted in the flash socket of your SX-70 Camera.
 
 ## No Dongle or Flash Inserted
-Without anything inserted in the camera, your openSX70 will act like a standard SX-70, meaning the camera will expose for whatever ISO is set in memory. To change the ISO, see the section on [changing your ISO](#ISO)
+Without anything inserted in the camera, your openSX70 will function like a standard SX-70, meaning the camera will expose for whatever ISO is set in memory. To change the ISO, see the section on [changing your ISO](#ISO)
 
 There is also an optional self timer feature that can be enabled during configuration. To use this feature if enabled, double press the shutter button. The camera will then wait 10 seconds before taking the picture.
 
-## Flashbar Mode
-The Flash bar mode works just like the later SX-70 models (Alpha through 690). 
-
-With a flashbar inserted, the flash will fire regardless of light level. This allows for the flash bar to act as a fill flash for your subject.
+## Flash bar Mode
+With a flash bar inserted the camera will operate the same as late model sx-70 cameras (Alpha through 690), including the fill flash feature. The camera will fire the flash regardless of light level, but will vary exposure time to compensate for the flash and scene combination based on the ISO set in the camera's memory.
 
 ## Dongle Mode
 ### Dongle Switches
 #### Switch 1
 Switch 1 on the dongle activates the multiple exposure mode of the camera. The camera will fire the shutter as many times as you wish at any dongle setting you choose.
+
+#### Switch 2
+Switch 2
 
 ### Auto Exposure
 Setting the dongle to A100 or A600 and pressing the shutter button will make the camera expose for sx-70 and 600 film respectively.
