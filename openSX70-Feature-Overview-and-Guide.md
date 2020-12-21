@@ -28,10 +28,35 @@ With a flash bar inserted the camera will operate the same as late model sx-70 c
 Switch 1 on the dongle activates the multiple exposure mode of the camera. The camera will fire the shutter as many times as you wish at any dongle setting you choose.
 
 #### Switch 2
-Switch 2
+Switch 2 activates the self timer feature. Adds a 10 second delay before firing the shutter at whatever setting the dongle is at. 
 
 ### Auto Exposure
-Setting the dongle to A100 or A600 and pressing the shutter button will make the camera expose for sx-70 and 600 film respectively.
+Setting the dongle to A100 or A600 and pressing the shutter button will make the camera expose for sx-70 and 600 film respectively. Functions the same as without a dongle.
+
+### Manual Speeds
+The manual speeds on the dongle are as follows:
+
+Shutter Speed (f8) | EV
+------------------ | --
+1/2000 | 17
+1/1000 | 16
+1/500 | 15
+1/250 | 14
+1/125 | 13
+1/60 | 12
+1/30 | 11
+1/15 | 10
+1/8 | 9
+1/4 | 8
+1/2 | 7
+1s | 6
+
+At high speeds (2000 - 250), the camera will vary the shutter speed slightly based on ambient light. 
+At lower speeds (125 - 1), the camera will sync with external strobes through the 2.5mm jack or pc port. It may be possible to sync faster however this has not been tested.
+
+All of these speeds are measured as an f8 equivalent. Due to the nature of the shutter design, the camera may never hit the full f8 at the highest speeds.
+
+### 
 
 ### <a name="ISO Change"></a> Changing your ISO
 
