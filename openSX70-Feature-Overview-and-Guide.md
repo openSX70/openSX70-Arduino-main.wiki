@@ -17,10 +17,10 @@ Camera functionality changes depending on what you have inserted in the flash so
 ## No Dongle or Flash Inserted
 Without anything inserted in the camera, your openSX70 will function like a standard SX-70, meaning the camera will expose for whatever ISO is set in memory. To change the ISO, see the section on [changing your ISO](#ISO)
 
-There is also an optional self timer feature that can be enabled during configuration. To use this feature if enabled, double press the shutter button. The camera will then wait 10 seconds before taking the picture.
+There is also an optional self timer feature that can be enabled during the configuration step for Alpha model cameras. If the double press timer feature is enabled, double pressing the shutter button will start a 10 second timer.
 
 ## Flash bar Mode
-With a flash bar inserted the camera will operate the same as late model sx-70 cameras (Alpha through 690), including the fill flash feature. The camera will fire the flash regardless of light level, but will vary exposure time to compensate for the flash and scene combination based on the ISO set in the camera's memory.
+With a flash bar inserted the camera will operate the same as late model sx-70 cameras (Alpha through 690), including the fill flash feature. The camera will fire the flash regardless of light level, but will vary exposure time to maintain a proper exposure.
 
 ## Dongle Mode
 ### Dongle Switches
@@ -28,7 +28,7 @@ With a flash bar inserted the camera will operate the same as late model sx-70 c
 Switch 1 on the dongle activates the multiple exposure mode of the camera. The camera will fire the shutter as many times as you wish at any dongle setting you choose.
 
 #### Switch 2
-Switch 2 activates the self timer feature. Adds a 10 second delay before firing the shutter at whatever setting the dongle is at. 
+Switch 2 activates the self timer feature. Adds a 10 second delay before firing the shutter at whatever setting the dongle is at. If the mirror up self timer feature is enabled, the shutter will close, the mirror will go up, and the timer will begin.
 
 
 ***
@@ -70,9 +70,9 @@ Press and hold the shutter button to keep the shutter open. Once released, the s
 To change the ISO set in memory, please follow these steps:
 
 1. Open camera and remove dongle
-2. Flip both switches on the dongle to the on position and set the dial to the desired ISO value (A100 or A600)
+2. Flip both switches on the dongle to the on position and set the dial to the desired ISO value (A100 or A600 for SX-70 and 600 respectively)
 3. Insert the dongle into the camera. It should flash red once for sx-70 and twice for 600.
 4. Turn off both switches.
 
-Your ISO should now be changed!
+Your ISO should now be changed and saved to memory! Without the dongle the camera will expose to the set ISO.
 
