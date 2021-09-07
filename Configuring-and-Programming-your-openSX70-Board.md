@@ -3,13 +3,13 @@ The openSX70 platform is highly customizable and has many different settings tha
 # Setup
 The first step in configuring and programming your openSX70 board is to ensure you have the proper software installed. We recommend the [Arduino IDE](https://www.arduino.cc/en/software) to configure and program the board.
 
-Once you have the Arduino IDE installed on your computer, download a [ZIP](https://github.com/openSX70/openSX70-Arduino-main/archive/refs/heads/master.zip) of the repository from the repos main page. Unzip it and locate the build you wish to base your configuration on in the BUILDS folder. Run the Arduino IDE and open the opensx70_lib.ino file that is in the build folder you wish to use. This will also open all of the other files in that folder too. You are now set to begin the config process.
+Once you have the Arduino IDE installed on your computer, download the repository [here](https://github.com/openSX70/openSX70-Arduino-main/archive/refs/heads/master.zip). Unzip the downloaded file and locate the build you wish to base your configuration on in the BUILDS folder. Run the Arduino IDE and open the opensx70_lib.ino file that is in the build folder you wish to use. Opening the proper opensx70_lib.ino file will also open all of the other required opensx70 files.
 
 # Configuring settings.h
-The settings.h file contains most of the important debug and board-specific settings that need to be changed to get the code to work on your specific PCB revision. In the Arduino IDE, open up the settings.h file. We will go through it and configure it section by section.
+Select the settings.h tab located at the top section of the Arduino IDE. This file contains all of the debug options as well as configurable features that the opensx70 platform offers. The following sections will detail the functionality of each setting alongside the valid values for each.
 
 ### Debug
-Having too many of these on eats at dynamic memory. We need to set the strings we write over serial to flash memory in the future. In the meantime only have as many of these on as you need to debug your specific issue. Having too many on can either cause it not to program/compile or even lead to instability if you run out of memory while running the software. These should only be on if you are doing any sort of debugging. Turn them off during normal use or else you will have a sluggish device.
+The debug settings are mostly for anyone who wishes to help track down bugs. Using the included FPC cable, FTDI board, and the arduino IDE you can monitor the output logging over the serial port. These options should NOT be on when the camera is in standard operation. Even without the FTDI cable the camera will attempt to write over the serial port. This takes time and will make operation sluggish.
 
 Setting Name | Possible values | Description
 ------------ | --------------- | -----------
@@ -28,36 +28,98 @@ FFDEBUG | 1 , 0 | Debugs the fill flash function
 ### PCB Options
 In the PCB options section there are several settings that either need to be commented out or uncommented depending on the board you have. If you have a TSL237T sensor on your board (edwin and older meroe boards) then uncomment the `#define TSL237T` line and comment out the `#define TCS3200` line. Most boards going forward (Meroe C, Land, Sonar boards) should be TCS3200.
 
-The rest of the relevant settings for PCB options are as follows:
+#### Sensor Selection
+Setting Name | Possible values | Description
+------------ | --------------- | -----------
+TCS3200 | 1 , 0 | 1 if the board sensor is the TCS3200
+TSL237T | 1 , 0 | 1 if the board sensor is the TSL237T
+TSL235R | 1 , 0 | 1 if the board sensor is the TSL235R
+
+#### Board Version
+Setting Name | Possible values | Description
+------------ | --------------- | -----------
+MEROE_PCB | 1 , 0 | 1 if the board is a Meroe PCB
+LAND_PCB | 1 , 0 | 1 if the board is a Land PCB
+SONAR_PCB | 1 , 0 | 1 if the board is a Sonar PCB
+EDWIN_PCB | 1 , 0 | 1 if the board is an Edwin PCB
+ALPHA2_PCB | 1 , 0 | 1 if the board is an Alpha 2 PCB
+ECM_PCB| 1 , 0 | 1 if the board is an ECM PCB
+
+#### Camera Options
 Setting Name | Possible values | Description
 ------------ | --------------- | -----------
 S1Logic | HIGH , LOW | HIGH for Sonar cameras, LOW for cameras without sonar.
 ALPHA | 1 , 0 | 1 if Alpha model camera, 0 if Sonar. Sets proper pins for the ATMEGA chip. Must be set either 1 or 0. Do not remove.
 SONAR | 1 , 0 | 1 if Sonar model camera, 0 if Alpha. Sets proper pins for the ATMEGA chip. Must be set either 1 or 0. Do not remove.
+
+#### Dongle Options
+Setting Name | Possible values | Description
+------------ | --------------- | -----------
+FLIP_ORDER | 1 , 0 | Old style uDongle. "A600 A100 T B" rather than "T B A600 A100" for the selectors.
 ORIGAMI | 1 , 0 | For old style origami dongle. Keep 0.
 ORIGAMIV1 | 1 , 0 | For old style origami dongle. Keep 0.
 UDONGLE | 1 , 0 | Should work with both new analogworks "origami" dongle as well as standard Udongle. Keep 1.
-DOUBLECLICK | 1 , 0 | Turns the double press for self timer without dongle on or off.
-DEBOUNCECOUNT | INT | Number of times the state of a switch must stay the same to be considered pressed/unpressed closed/opened. Default is 5.
 
-### ISO Value Options
+#### Feature Toggles
+
+Setting Name | Possible values | Description
+------------ | --------------- | -----------
+DOUBLECLICK | 1 , 0 | Turns the double press for self timer without dongle on or off.
+SHUTTERDARKSLIDE | 1 , 0 | Camera waits to eject darkslide until the shutter button is pressed.
+APERTURE_PRIORITY | 1 , 0 | Enables SOL2 when taking a picture for experimental aperture priority mode. Needs modified focus wheel.
+COUNTER_BLINK | 1 , 0 | Makes dongle LED blink for remaining shots in pack rather than the current selected ISO.
+TIMER_MIRROR_UP | 1 , 0 | Flips mirror up at beginning of self timer to reduce mirror shake.
+EIGHT_SHOT_PACK | 1 , 0 | Makes all counter-based functions work based on an 8 shot pack rather than 10.
+LIGHTMETER_HELPER | 1 , 0 | Enables viewfinder light meter helper.
+EJECT_AFTER_DEPRESSING | 1 , 0 | Enables user to hold the shutter button to prevent photo ejection. 
+
+### ISO Values
 Setting Name | Possible values | Description
 ------------ | --------------- | -----------
 ISO_SX70 | INT | SX70 ISO value. This is only used for comparisons. THIS IS NOT THE MAGIC NUMBER.
 ISO_600 | INT | 600 ISO value. This is only used for comparisons. THIS IS NOT THE MAGIC NUMBER.
 DEFAULT_ISO | ISO_SX70 , ISO_600 | Sets the default ISO. This gets overwritten when using the dongle ISO save feature.
 
-# Configuring Magic Numbers
-The "magic numbers" the openSX70 uses for it's meter readings are set in the .h files of whatever senor you have on your board. These will be named generally either TCS3200.h or TSL237T.h.
+### Magic Numbers
+The "magic numbers" dictate when the shutter will close based on the lighting the sensor detects. If you are having exposure issues on one or both of the ISO options, changing these numbers can help you get a better exposure on your specific camera. Higher numbers are less sensitive (the shutter will stay open longer) and smaller numbers are more sensitive (the shutter will close sooner). Only change the magic numbers for the sensor you have selected in the previous sections. Changing the others will have no affect on your exposure.
 
-The magic numbers can be changed if you are experiencing under or overexposure (lower is more sensitive, higher is less). We may begin recommending in the future to adjust the solenoid valve rather than these values.
+The current default magic number values per sensor are as follows:
+
+SENSOR | A100 | A600
+------ | ---- | ----
+TCS3200 | 400 | 150
+TSL237T | 950 | 420
+TSL235R | 485 | 225
 
 Setting Name | Possible values | Description
 ------------ | --------------- | -----------
-A100 | INT | The base magic number for SX-70. Default 400 for TCS3200, 950 for TSL237T
-A600 | INT | The base magic number for 600. Default 150 for TCS3200, 420 for TSL237T
-FD100 | INT | Fill flash magic number for SX-70. 29% of the base magic number.
-FD600 | INT | Fill flash magic number for 600. 29% of the base magic number.
+A100 | INT | Can be any number higher than 0. Take photos and adjust this to your preference.
+A600 | INT | Can be any number higher than 0. Take photos and adjust this to your preference.
+
+### Shutter Settings
+Currently only one setting in this section. SELECTOR_LIMIT_VARIANCE dictates what manual selectors will have a variable shutter timing. The reason for the variance is due to the design of the sx-70's shutter. We recommend to NOT change this setting from the default.
+
+Setting Name | Possible values | Description
+------------ | --------------- | -----------
+SELECTOR_LIMIT_VARIANCE | 0 - 11 | Default set to 6. 
+
+### Meter Settings
+These manage how the in-viewfinder metering and PCB LED funtion.
+
+Setting Name | Possible values | Description
+------------ | --------------- | -----------
+METER_INTERVAL | INT | This is the interval (in milliseconds) where the meter will sample the current light. Higher values take longer samples.
+METER_AUTO_WARNING | INT | If the predicted exposure time is over this value (in milliseconds), the LED will light up red. Only for auto modes.
+METER_PREDICTION_OFFSET | INT | The offset in MS for the prediction function. Default is 20ms.
+METER_SLOPE_HANDICAP | INT | Unused. Leave at 0.
+
+### Multiple Exposure Settings
+
+Setting Name | Possible values | Description
+------------ | --------------- | -----------
+MULTIPLE_EXPOSURES_TIMEOUT_ENABLED | 1 , 0 | When enabled the MEXP mode will finish after a timeout to protect the shutter solenoid.
+MULTIPLE_EXPOSURES_TIMEOUT | INT | Time in MS before timeout occurs.
+
 
 # Programming the openSX70 board
 Now that you have edited and saved your configurations, it is time to upload the new code to your openSX70 board. This guide assumes you have a board with a bootloader already flashed to your ATMEGA chip. If you soldered this board yourself you will first need to flash a bootloader to the board via the ICSP headers on your openSX70 board. Consult that guide if this is the case.
