@@ -26,7 +26,6 @@ FOCUSDEBUG | 1 , 0 | Debugs the autofocus of the sonar cameras
 FFDEBUG | 1 , 0 | Debugs the fill flash function
 
 ### PCB Options
-In the PCB options section there are several settings that either need to be commented out or uncommented depending on the board you have. If you have a TSL237T sensor on your board (edwin and older meroe boards) then uncomment the `#define TSL237T` line and comment out the `#define TCS3200` line. Most boards going forward (Meroe C, Land, Sonar boards) should be TCS3200.
 
 #### Sensor Selection
 Setting Name | Possible values | Description
