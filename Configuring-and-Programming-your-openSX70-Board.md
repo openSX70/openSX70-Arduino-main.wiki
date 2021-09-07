@@ -3,7 +3,7 @@ The openSX70 platform is highly customizable and has many different settings tha
 # Setup
 The first step in configuring and programming your openSX70 board is to ensure you have the proper software installed. We recommend the [Arduino IDE](https://www.arduino.cc/en/software) to configure and program the board.
 
-Once you have the Arduino IDE installed on your computer, download the repository [here](https://github.com/openSX70/openSX70-Arduino-main/archive/refs/heads/master.zip). Unzip the downloaded file and locate the build you wish to base your configuration on in the BUILDS folder. Run the Arduino IDE and open the opensx70_lib.ino file that is in the build folder you wish to use. Opening the proper opensx70_lib.ino file will also open all of the other required opensx70 files.
+Once you have the Arduino IDE installed on your computer, download the repository [here](https://github.com/openSX70/openSX70-Arduino-main/archive/refs/heads/master.zip) and unzip to the location you want the repo to end up. Open the Arduino IDE and open the `opensx70_lib.ino` file in the builds folder that most closely matches the board you have installed in your camera. 
 
 # Configuring settings.h
 Select the settings.h tab located at the top section of the Arduino IDE. This file contains all of the debug options as well as configurable features that the opensx70 platform offers. The following sections will detail the functionality of each setting alongside the valid values for each.
